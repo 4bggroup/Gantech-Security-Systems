@@ -1,0 +1,2387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gantech Security Systems | Premium Electronic Security Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@200;300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================
+   RESET & ROOT
+========================================= */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#BF9150;
+  --gold-bright:#D4A84B;
+  --gold-pale:#F0D080;
+  --gold-dim:rgba(191,145,80,.15);
+  --gold-wire:rgba(191,145,80,.22);
+  --black:#080808;
+  --rich:#0D0E11;
+  --deep:#111318;
+  --card:#161A22;
+  --card2:#1C2029;
+  --card3:#222733;
+  --wire:rgba(255,255,255,.055);
+  --wire2:rgba(255,255,255,.09);
+  --ink:#F2EFE8;
+  --ink2:#B8B5AE;
+  --ink3:#6E6E78;
+  --ink4:#3A3A42;
+  --r:0px;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Outfit',sans-serif;
+  background:var(--black);
+  color:var(--ink);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  cursor:none;
+}
+::selection{background:var(--gold);color:var(--black)}
+::-webkit-scrollbar{width:2px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:var(--gold)}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+
+/* =========================================
+   CUSTOM CURSOR
+========================================= */
+#cursor-outer{
+  position:fixed;z-index:9999;pointer-events:none;
+  width:44px;height:44px;margin:-22px 0 0 -22px;
+  border:1px solid rgba(191,145,80,.6);
+  border-radius:50%;
+  transition:width .35s cubic-bezier(.23,1,.32,1),height .35s cubic-bezier(.23,1,.32,1),border-color .35s,background .35s,margin .35s;
+  mix-blend-mode:exclusion;
+}
+#cursor-inner{
+  position:fixed;z-index:10000;pointer-events:none;
+  width:5px;height:5px;margin:-2.5px 0 0 -2.5px;
+  background:var(--gold-bright);
+  border-radius:50%;
+  transition:transform .1s;
+}
+body.cursor-hover #cursor-outer{
+  width:72px;height:72px;margin:-36px 0 0 -36px;
+  border-color:var(--gold-bright);
+  background:rgba(191,145,80,.08);
+}
+
+/* =========================================
+   PRELOADER
+========================================= */
+#preloader{
+  position:fixed;inset:0;z-index:99999;
+  background:var(--black);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:32px;
+  transition:opacity .9s ease,visibility .9s;
+}
+#preloader.done{opacity:0;visibility:hidden}
+.pre-word{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(36px,5vw,64px);
+  font-weight:900;
+  letter-spacing:-1px;
+  color:var(--ink);
+  overflow:hidden;
+}
+.pre-word span{
+  display:block;
+  transform:translateY(110%);
+  animation:preReveal 1s cubic-bezier(.77,0,.18,1) forwards;
+}
+.pre-word span:nth-child(1){animation-delay:.1s}
+.pre-word span:nth-child(2){animation-delay:.25s;color:var(--gold)}
+@keyframes preReveal{to{transform:translateY(0)}}
+.pre-line-wrap{width:280px;height:1px;background:var(--wire2);overflow:hidden;position:relative}
+.pre-line-fill{
+  position:absolute;top:0;left:0;height:100%;
+  background:linear-gradient(90deg,var(--gold),var(--gold-pale));
+  width:0;animation:fillLine 2.2s cubic-bezier(.77,0,.18,1) forwards;
+}
+@keyframes fillLine{to{width:100%}}
+.pre-num{
+  font-family:'Space Mono',monospace;
+  font-size:12px;letter-spacing:2px;color:var(--ink3);
+  animation:countUp 2.2s linear forwards;
+}
+
+/* =========================================
+   NAV
+========================================= */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;height:88px;
+  transition:height .5s cubic-bezier(.77,0,.18,1),background .5s,border-color .5s;
+}
+#nav.scrolled{
+  height:68px;
+  background:rgba(8,8,8,.92);
+  backdrop-filter:blur(24px) saturate(180%);
+  border-bottom:1px solid var(--wire);
+}
+.nav-logo{display:flex;align-items:center;gap:14px}
+.nav-logo-hex{
+  position:relative;width:42px;height:48px;flex-shrink:0;
+}
+.nav-logo-hex svg{width:100%;height:100%}
+.nav-logo-hex .hex-bg{fill:var(--gold)}
+.nav-logo-hex .hex-icon{fill:var(--black)}
+.nav-logo-text{line-height:1.2}
+.nav-logo-text strong{
+  display:block;
+  font-family:'Playfair Display',serif;
+  font-size:19px;font-weight:700;
+  letter-spacing:-.3px;color:var(--ink);
+}
+.nav-logo-text small{
+  display:block;font-family:'Space Mono',monospace;
+  font-size:8.5px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);margin-top:2px;
+}
+.nav-links{display:flex;align-items:center;gap:40px;list-style:none}
+.nav-links a{
+  font-size:12.5px;font-weight:500;letter-spacing:1px;text-transform:uppercase;
+  color:var(--ink3);transition:color .25s;
+  position:relative;padding-bottom:2px;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:0;left:0;
+  width:0;height:1px;background:var(--gold);
+  transition:width .35s cubic-bezier(.77,0,.18,1);
+}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:13px 28px;
+  background:transparent;
+  border:1px solid var(--gold-wire);
+  color:var(--gold)!important;
+  font-size:12px!important;font-weight:600!important;
+  letter-spacing:1.5px!important;text-transform:uppercase;
+  transition:background .3s,border-color .3s,color .3s!important;
+}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{background:var(--gold)!important;border-color:var(--gold)!important;color:var(--black)!important}
+.nav-cta .cta-arr{display:inline-block;transition:transform .25s}
+.nav-cta:hover .cta-arr{transform:translateX(4px)}
+
+/* =========================================
+   HERO
+========================================= */
+#hero{
+  position:relative;
+  width:100%;height:100vh;min-height:780px;
+  display:grid;grid-template-columns:55% 45%;
+  overflow:hidden;
+}
+
+/* Left — content */
+.hero-left{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:0 7% 0 5%;padding-top:88px;
+}
+.hero-overline{
+  display:inline-flex;align-items:center;gap:12px;
+  font-family:'Space Mono',monospace;
+  font-size:10px;letter-spacing:3.5px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:44px;
+  opacity:0;animation:heroEl .8s .6s ease forwards;
+}
+.hero-overline::before{content:'';width:36px;height:1px;background:var(--gold);display:block}
+.hero-h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(56px,6.2vw,94px);
+  font-weight:900;line-height:.95;
+  letter-spacing:-2px;color:var(--ink);
+  margin-bottom:36px;
+}
+.hero-h1 .line{
+  display:block;overflow:hidden;
+}
+.hero-h1 .line-inner{
+  display:block;
+  transform:translateY(110%);
+  animation:lineReveal .9s cubic-bezier(.77,0,.18,1) forwards;
+}
+.hero-h1 .line:nth-child(1) .line-inner{animation-delay:.7s}
+.hero-h1 .line:nth-child(2) .line-inner{animation-delay:.85s}
+.hero-h1 .line:nth-child(3) .line-inner{animation-delay:1s;color:var(--gold)}
+@keyframes lineReveal{to{transform:translateY(0)}}
+@keyframes heroEl{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
+
+.hero-sub{
+  font-size:16.5px;font-weight:300;line-height:1.85;
+  color:var(--ink3);max-width:460px;margin-bottom:56px;
+  opacity:0;animation:heroEl .8s 1.15s ease forwards;
+}
+.hero-actions{
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  opacity:0;animation:heroEl .8s 1.3s ease forwards;
+}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:18px 42px;
+  background:linear-gradient(135deg,var(--gold) 0%,#8B6118 100%);
+  color:var(--black);
+  font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  border:none;cursor:none;position:relative;overflow:hidden;
+  transition:transform .3s cubic-bezier(.23,1,.32,1),box-shadow .3s;
+}
+.btn-primary::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--gold-pale),var(--gold));
+  opacity:0;transition:opacity .3s;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 24px 64px rgba(191,145,80,.35)}
+.btn-primary:hover::after{opacity:1}
+.btn-primary span{position:relative;z-index:1}
+.btn-primary .arr{display:inline-block;position:relative;z-index:1;transition:transform .25s}
+.btn-primary:hover .arr{transform:translateX(5px)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:17px 41px;
+  border:1px solid var(--wire2);color:var(--ink2);
+  font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;
+  transition:border-color .3s,color .3s,transform .3s;
+}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+.btn-ghost .arr{display:inline-block;transition:transform .25s}
+.btn-ghost:hover .arr{transform:translateX(5px)}
+
+/* decorative line */
+.hero-scroll-hint{
+  position:absolute;bottom:44px;left:5%;
+  display:flex;align-items:center;gap:14px;
+  font-family:'Space Mono',monospace;
+  font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--ink4);
+  opacity:0;animation:heroEl .8s 1.6s ease forwards;
+}
+.scroll-line{
+  width:1px;height:56px;
+  background:linear-gradient(to bottom,var(--gold),transparent);
+  position:relative;
+  animation:scrollPulse 2.4s ease-in-out infinite 1.8s;
+}
+@keyframes scrollPulse{
+  0%,100%{opacity:.4}50%{opacity:1}
+}
+
+/* Right — image collage */
+.hero-right{
+  position:relative;overflow:hidden;
+}
+.hero-main-img{
+  width:100%;height:100%;object-fit:cover;
+  filter:brightness(.5) saturate(.75);
+  animation:heroImgReveal 1.4s .3s cubic-bezier(.77,0,.18,1) both,kbHero 22s 1.8s ease-in-out infinite alternate;
+}
+@keyframes heroImgReveal{
+  from{clip-path:inset(0 100% 0 0)}
+  to{clip-path:inset(0 0% 0 0)}
+}
+@keyframes kbHero{
+  0%{transform:scale(1)}100%{transform:scale(1.06) translateX(-1%)}
+}
+.hero-right-grad{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(to right,var(--black) 0%,transparent 22%),
+    linear-gradient(0deg,rgba(8,8,8,.85) 0%,transparent 40%);
+}
+/* floating stat cards */
+.hero-float{
+  position:absolute;right:0;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:3px;
+  padding-right:0;
+  opacity:0;animation:heroEl .8s 1.4s ease forwards;
+  padding-top:88px;
+}
+.hf-card{
+  background:rgba(8,8,8,.82);
+  border-left:2px solid var(--gold);
+  border-bottom:1px solid var(--wire);
+  backdrop-filter:blur(20px) saturate(180%);
+  padding:24px 32px;
+  min-width:210px;
+  position:relative;overflow:hidden;
+  transition:background .3s;
+}
+.hf-card:hover{background:rgba(13,14,17,.92)}
+.hf-card::after{
+  content:'';position:absolute;top:-30px;right:-30px;
+  width:80px;height:80px;border-radius:50%;
+  background:radial-gradient(circle,rgba(191,145,80,.1),transparent);
+}
+.hf-n{
+  font-family:'Playfair Display',serif;
+  font-size:50px;font-weight:900;color:var(--gold);line-height:1;
+}
+.hf-l{
+  font-family:'Space Mono',monospace;
+  font-size:9.5px;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--ink3);margin-top:6px;
+}
+
+/* =========================================
+   GOLD MARQUEE
+========================================= */
+.marquee-strip{
+  background:var(--gold);
+  height:52px;overflow:hidden;
+  display:flex;align-items:center;
+}
+.marquee-inner{
+  display:flex;align-items:center;gap:0;
+  animation:marqueeMove 30s linear infinite;
+  width:max-content;
+}
+@keyframes marqueeMove{to{transform:translateX(-50%)}}
+.marquee-item{
+  display:flex;align-items:center;gap:20px;
+  padding:0 36px;
+  font-family:'Space Mono',monospace;
+  font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--black);white-space:nowrap;
+}
+.marquee-dot{width:4px;height:4px;background:rgba(0,0,0,.35);border-radius:50%}
+
+/* =========================================
+   INTRO / STATEMENT
+========================================= */
+#intro{
+  padding:140px 5%;
+  display:grid;grid-template-columns:1fr 1.2fr;
+  gap:100px;align-items:center;
+  background:var(--rich);
+  border-bottom:1px solid var(--wire);
+  position:relative;overflow:hidden;
+}
+#intro::before{
+  content:'';position:absolute;top:-200px;right:-200px;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(191,145,80,.06),transparent 70%);
+  pointer-events:none;
+}
+.intro-label{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(44px,4.5vw,68px);
+  font-weight:900;letter-spacing:-2px;line-height:1.05;color:var(--ink);
+}
+.intro-label em{font-style:italic;color:var(--gold);display:block}
+.intro-right{}
+.intro-pull{
+  font-family:'Playfair Display',serif;
+  font-size:22px;font-weight:700;font-style:italic;
+  color:var(--ink2);
+  border-left:3px solid var(--gold);
+  padding-left:28px;margin-bottom:40px;line-height:1.6;
+}
+.intro-body{
+  font-size:16px;font-weight:300;line-height:1.95;color:var(--ink3);margin-bottom:52px;
+}
+.intro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--wire)}
+.ig-cell{
+  padding:32px 24px;background:var(--card);text-align:center;
+  transition:background .3s;position:relative;overflow:hidden;
+}
+.ig-cell::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:2px;background:linear-gradient(90deg,var(--gold),transparent);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .5s cubic-bezier(.77,0,.18,1);
+}
+.ig-cell:hover{background:var(--card2)}
+.ig-cell:hover::before{transform:scaleX(1)}
+.ig-n{
+  font-family:'Playfair Display',serif;
+  font-size:44px;font-weight:900;color:var(--gold);line-height:1;
+}
+.ig-l{
+  font-family:'Space Mono',monospace;
+  font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--ink3);
+  margin-top:8px;
+}
+
+/* =========================================
+   SERVICES
+========================================= */
+#services{
+  padding:140px 5%;
+  background:var(--black);
+}
+.sec-eyebrow{
+  font-family:'Space Mono',monospace;
+  font-size:10px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold);
+  display:flex;align-items:center;gap:12px;margin-bottom:20px;
+}
+.sec-eyebrow::before{content:'';width:28px;height:1px;background:var(--gold);display:block}
+.sec-h{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(42px,4.5vw,70px);font-weight:900;
+  letter-spacing:-2px;line-height:1.0;color:var(--ink);
+}
+.sec-h em{font-style:italic;color:var(--gold)}
+.svc-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:72px;gap:60px}
+.svc-sub{font-size:16px;font-weight:300;line-height:1.9;color:var(--ink3);max-width:380px;text-align:right}
+
+/* 3-col top grid */
+.svc-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2px;background:var(--wire);margin-bottom:2px;
+}
+.svc-card{
+  position:relative;overflow:hidden;
+  aspect-ratio:3/4.2;
+  background:var(--card);
+  group:true;
+}
+.svc-card-img{
+  position:absolute;inset:0;
+  width:100%;height:100%;object-fit:cover;
+  filter:grayscale(40%) brightness(.5);
+  transition:transform .9s cubic-bezier(.23,1,.32,1),filter .6s;
+}
+.svc-card:hover .svc-card-img{
+  transform:scale(1.1);
+  filter:grayscale(0%) brightness(.45);
+}
+.svc-card-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(0deg,rgba(8,8,8,.98) 0%,rgba(8,8,8,.55) 45%,rgba(8,8,8,.1) 70%,transparent 100%);
+}
+.svc-card-body{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:36px 32px;
+}
+.svc-card-num{
+  font-family:'Space Mono',monospace;
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:10px;
+}
+.svc-card-title{
+  font-family:'Playfair Display',serif;
+  font-size:26px;font-weight:700;
+  color:var(--ink);margin-bottom:0;
+  transition:color .3s;line-height:1.2;
+}
+.svc-card:hover .svc-card-title{color:var(--gold-bright)}
+.svc-card-desc{
+  font-size:14px;font-weight:300;line-height:1.75;color:rgba(178,175,168,.7);
+  max-height:0;overflow:hidden;
+  transition:max-height .5s cubic-bezier(.77,0,.18,1),opacity .4s,margin .4s;
+  opacity:0;margin-top:0;
+}
+.svc-card:hover .svc-card-desc{max-height:100px;opacity:1;margin-top:14px}
+.svc-tags{
+  display:flex;flex-wrap:wrap;gap:5px;margin-top:18px;
+  opacity:0;transform:translateY(6px);
+  transition:opacity .4s .1s,transform .4s .1s;
+}
+.svc-card:hover .svc-tags{opacity:1;transform:none}
+.svc-tag{
+  font-family:'Space Mono',monospace;
+  font-size:9px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--gold);background:rgba(191,145,80,.1);
+  border:1px solid rgba(191,145,80,.2);padding:4px 10px;
+}
+.svc-link{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold);margin-top:20px;
+  opacity:0;transform:translateY(6px);
+  transition:opacity .4s .15s,transform .4s .15s,gap .25s;
+}
+.svc-card:hover .svc-link{opacity:1;transform:none}
+.svc-link:hover{gap:14px}
+
+/* Bottom 2 wide cards */
+.svc-row2{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:2px;background:var(--wire);
+}
+.svc-wide{
+  display:grid;grid-template-columns:1fr 1fr;
+  background:var(--card);overflow:hidden;
+}
+.svc-wide-img{
+  width:100%;height:100%;min-height:340px;object-fit:cover;
+  filter:grayscale(25%) brightness(.55);
+  transition:filter .6s,transform .8s cubic-bezier(.23,1,.32,1);
+}
+.svc-wide:hover .svc-wide-img{filter:grayscale(0%) brightness(.7);transform:scale(1.04)}
+.svc-wide-body{
+  padding:52px 44px;
+  display:flex;flex-direction:column;justify-content:center;
+  background:var(--card);
+  border-left:1px solid var(--wire);
+}
+.svc-wide-title{
+  font-family:'Playfair Display',serif;
+  font-size:26px;font-weight:700;
+  color:var(--ink);margin-bottom:16px;line-height:1.2;
+}
+.svc-wide-desc{
+  font-size:14px;font-weight:300;line-height:1.8;
+  color:var(--ink3);margin-bottom:28px;
+}
+.svc-feat-list{display:flex;flex-direction:column;gap:8px;margin-bottom:32px}
+.svc-feat{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 14px;
+  border-left:2px solid var(--gold);
+  background:rgba(191,145,80,.04);
+}
+.svc-feat-txt{font-size:13px;font-weight:400;color:var(--ink2)}
+
+/* =========================================
+   GALLERY MOSAIC
+========================================= */
+#gallery{
+  display:grid;
+  grid-template-columns:1.6fr 1fr 1fr;
+  grid-template-rows:280px 280px;
+  gap:2px;
+  background:var(--wire);
+}
+.g-cell{position:relative;overflow:hidden}
+.g-cell:nth-child(1){grid-row:span 2}
+.g-cell img{
+  width:100%;height:100%;object-fit:cover;
+  filter:brightness(.65) grayscale(20%);
+  transition:transform .8s cubic-bezier(.23,1,.32,1),filter .5s;
+}
+.g-cell:hover img{transform:scale(1.07);filter:brightness(.8) grayscale(0%)}
+.g-cell-cap{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:20px 22px;
+  background:linear-gradient(to top,rgba(8,8,8,.9),transparent);
+  font-family:'Space Mono',monospace;
+  font-size:9px;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--gold);
+  transform:translateY(4px);opacity:.7;
+  transition:transform .3s,opacity .3s;
+}
+.g-cell:hover .g-cell-cap{transform:none;opacity:1}
+
+/* =========================================
+   WHY US
+========================================= */
+#why{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:850px;
+  background:var(--rich);
+}
+.why-img-col{position:relative;overflow:hidden}
+.why-img-col img{
+  width:100%;height:100%;object-fit:cover;
+  filter:brightness(.5) grayscale(15%);
+  animation:kbWhy 24s ease-in-out infinite alternate;
+}
+@keyframes kbWhy{0%{transform:scale(1.05) translateY(0)}100%{transform:scale(1) translateY(-2%)}}
+.why-img-overlay{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(to right,transparent 50%,var(--rich) 100%),
+    linear-gradient(to top,rgba(8,8,8,.8) 0%,transparent 40%);
+}
+.why-gold-tag{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:60px 56px;
+  background:linear-gradient(to top,rgba(8,8,8,.95),transparent);
+}
+.why-years-n{
+  font-family:'Playfair Display',serif;
+  font-size:88px;font-weight:900;color:var(--gold);line-height:1;
+}
+.why-years-l{
+  font-family:'Space Mono',monospace;
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--ink3);
+  margin-top:4px;
+}
+.why-content{
+  padding:100px 80px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.why-pts{margin-top:60px;display:flex;flex-direction:column}
+.why-pt{
+  display:flex;gap:22px;
+  padding:32px 0;border-bottom:1px solid var(--wire);
+  position:relative;
+  transition:padding-left .3s;
+}
+.why-pt::before{
+  content:'';position:absolute;left:0;top:32px;bottom:32px;width:2px;
+  background:var(--gold);transform:scaleY(0);transform-origin:top;
+  transition:transform .4s cubic-bezier(.77,0,.18,1);
+}
+.why-pt:hover{padding-left:16px}
+.why-pt:hover::before{transform:scaleY(1)}
+.why-pt:last-child{border-bottom:none}
+.why-pt-ico{
+  width:52px;height:52px;flex-shrink:0;margin-top:2px;
+  border:1px solid var(--gold-wire);
+  background:var(--gold-dim);
+  display:flex;align-items:center;justify-content:center;
+  transition:background .3s,border-color .3s;
+}
+.why-pt:hover .why-pt-ico{background:rgba(191,145,80,.2);border-color:var(--gold)}
+.why-pt-ico svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.why-pt-h{
+  font-family:'Playfair Display',serif;
+  font-size:19px;font-weight:700;color:var(--ink);margin-bottom:8px;
+}
+.why-pt-p{font-size:14px;font-weight:300;line-height:1.85;color:var(--ink3)}
+
+/* =========================================
+   STATS BAND
+========================================= */
+#stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:var(--gold);
+  position:relative;overflow:hidden;
+}
+#stats::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(
+    45deg,
+    transparent,transparent 40px,
+    rgba(255,255,255,.04) 40px,rgba(255,255,255,.04) 41px
+  );
+}
+.stat-c{
+  padding:72px 44px;
+  border-right:1px solid rgba(0,0,0,.12);
+  text-align:center;position:relative;z-index:1;
+  transition:background .3s;overflow:hidden;
+}
+.stat-c:hover{background:rgba(0,0,0,.1)}
+.stat-c:last-child{border-right:none}
+.stat-c-ico{margin-bottom:16px}
+.stat-c-ico svg{width:26px;height:26px;stroke:rgba(0,0,0,.35);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto}
+.stat-n{
+  font-family:'Playfair Display',serif;
+  font-size:76px;font-weight:900;color:var(--black);line-height:1;
+}
+.stat-suf{font-size:44px;color:rgba(0,0,0,.3)}
+.stat-l{
+  font-family:'Space Mono',monospace;
+  font-size:10px;letter-spacing:2.5px;text-transform:uppercase;
+  color:rgba(0,0,0,.5);margin-top:10px;
+}
+
+/* =========================================
+   PROJECTS
+========================================= */
+#projects{
+  padding:140px 5%;background:var(--black);
+}
+.proj-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:72px}
+/* Magazine-style editorial grid */
+.proj-grid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  grid-auto-rows:260px;
+  gap:3px;
+}
+.pcard{position:relative;overflow:hidden;cursor:none}
+.pcard:nth-child(1){grid-column:1/8;grid-row:1/3}
+.pcard:nth-child(2){grid-column:8/13;grid-row:1/2}
+.pcard:nth-child(3){grid-column:8/13;grid-row:2/3}
+.pcard:nth-child(4){grid-column:1/5;grid-row:3/4}
+.pcard:nth-child(5){grid-column:5/9;grid-row:3/4}
+.pcard:nth-child(6){grid-column:9/13;grid-row:3/4}
+.pcard img{
+  width:100%;height:100%;object-fit:cover;
+  filter:grayscale(50%) brightness(.58);
+  transition:transform .9s cubic-bezier(.23,1,.32,1),filter .6s;
+}
+.pcard:hover img{transform:scale(1.09);filter:grayscale(0%) brightness(.55)}
+.pcard-info{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:36px 32px;
+  background:linear-gradient(0deg,rgba(8,8,8,.96) 0%,rgba(8,8,8,.35) 50%,transparent 75%);
+}
+.pcard-cat{
+  font-family:'Space Mono',monospace;
+  font-size:9px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:8px;
+  transform:translateY(4px);transition:transform .4s;
+}
+.pcard:hover .pcard-cat{transform:none}
+.pcard-name{
+  font-family:'Playfair Display',serif;
+  font-size:22px;font-weight:700;color:var(--ink);line-height:1.2;
+  transition:color .3s;
+}
+.pcard:nth-child(1) .pcard-name{font-size:34px}
+.pcard:hover .pcard-name{color:var(--gold-bright)}
+.pcard-detail{
+  font-size:13px;color:rgba(178,175,168,.5);margin-top:6px;
+  opacity:0;transform:translateY(8px);
+  transition:opacity .4s .05s,transform .4s .05s;
+}
+.pcard:hover .pcard-detail{opacity:1;transform:none}
+
+/* =========================================
+   BRANDS
+========================================= */
+#brands{
+  padding:88px 5%;
+  background:var(--deep);
+  border-top:1px solid var(--wire);
+  border-bottom:1px solid var(--wire);
+}
+.brands-hd{display:flex;align-items:center;gap:36px;margin-bottom:56px}
+.brands-sep{flex:1;height:1px;background:var(--wire)}
+.brands-label{
+  font-family:'Space Mono',monospace;
+  font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--ink3);
+  white-space:nowrap;
+}
+.brands-ticker-wrap{
+  overflow:hidden;
+  mask-image:linear-gradient(90deg,transparent,black 6%,black 94%,transparent);
+}
+.brands-ticker{display:flex;animation:bt2 32s linear infinite;width:max-content}
+@keyframes bt2{to{transform:translateX(-50%)}}
+.brand-item{
+  display:flex;align-items:center;
+  padding:0 52px;height:92px;
+  border-right:1px solid var(--wire);
+  font-family:'Playfair Display',serif;
+  font-size:22px;font-weight:700;font-style:italic;
+  color:rgba(242,239,232,.08);
+  white-space:nowrap;transition:color .35s;cursor:default;
+  position:relative;
+}
+.brand-item:hover{color:var(--gold)}
+.brand-item::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:var(--gold);transform:scaleX(0);transform-origin:left;
+  transition:transform .35s cubic-bezier(.77,0,.18,1);
+}
+.brand-item:hover::after{transform:scaleX(1)}
+
+/* =========================================
+   PROCESS
+========================================= */
+#process{padding:140px 5%;background:var(--deep)}
+.proc-top{
+  display:grid;grid-template-columns:1fr 1.4fr;
+  gap:80px;align-items:end;margin-bottom:96px;
+}
+.proc-sub{font-size:16px;font-weight:300;line-height:1.95;color:var(--ink3)}
+.proc-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:2px;background:var(--wire);
+}
+.pstep{
+  background:var(--card);
+  padding:56px 40px 52px;
+  position:relative;overflow:hidden;
+  transition:background .35s;
+}
+.pstep:hover{background:var(--card2)}
+.pstep::after{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:2px;background:linear-gradient(90deg,var(--gold),transparent);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .55s cubic-bezier(.77,0,.18,1);
+}
+.pstep:hover::after{transform:scaleX(1)}
+.pstep-bg{
+  position:absolute;top:16px;right:8px;
+  font-family:'Playfair Display',serif;
+  font-size:130px;font-weight:900;font-style:italic;
+  color:rgba(191,145,80,.04);line-height:1;pointer-events:none;
+}
+.pstep-ico{
+  width:60px;height:60px;
+  border:1px solid var(--gold-wire);background:var(--gold-dim);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:32px;
+  transition:background .3s,border-color .3s;
+}
+.pstep:hover .pstep-ico{background:rgba(191,145,80,.2);border-color:var(--gold)}
+.pstep-ico svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pstep-n{
+  font-family:'Space Mono',monospace;
+  font-size:11px;letter-spacing:3px;color:var(--gold);margin-bottom:14px;
+}
+.pstep-h{
+  font-family:'Playfair Display',serif;
+  font-size:22px;font-weight:700;color:var(--ink);margin-bottom:14px;
+}
+.pstep-p{font-size:14px;font-weight:300;line-height:1.85;color:var(--ink3)}
+
+/* =========================================
+   ABOUT
+========================================= */
+#about{
+  display:grid;grid-template-columns:1.1fr 1fr;
+  background:var(--rich);
+  min-height:750px;
+}
+.about-content{
+  padding:110px 80px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.about-body{
+  font-size:16px;font-weight:300;line-height:2;
+  color:var(--ink3);margin:32px 0 48px;
+}
+.about-certs{display:flex;flex-direction:column;gap:8px}
+.acert{
+  display:flex;align-items:flex-start;gap:16px;
+  padding:18px 20px;
+  border:1px solid var(--wire);
+  background:rgba(255,255,255,.015);
+  transition:border-color .3s,background .3s;
+}
+.acert:hover{border-color:var(--gold-wire);background:var(--gold-dim)}
+.acert-i{
+  width:40px;height:40px;flex-shrink:0;
+  background:var(--gold-dim);border:1px solid var(--gold-wire);
+  display:flex;align-items:center;justify-content:center;
+}
+.acert-i svg{width:17px;height:17px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.acert-t{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:2px}
+.acert-s{font-size:12px;color:var(--ink3);font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.5px}
+.about-right{position:relative;overflow:hidden}
+.about-img-main{
+  width:100%;height:100%;object-fit:cover;
+  filter:brightness(.6) grayscale(15%);
+  transition:transform 8s ease;
+}
+#about:hover .about-img-main{transform:scale(1.03)}
+.about-img-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to left,transparent 55%,var(--rich) 100%);
+}
+.about-img-b{
+  position:absolute;bottom:48px;right:48px;
+  width:200px;height:260px;object-fit:cover;
+  border:4px solid var(--rich);
+  filter:brightness(.75);
+  box-shadow:0 20px 60px rgba(0,0,0,.6);
+  transition:transform .5s cubic-bezier(.23,1,.32,1);
+}
+#about:hover .about-img-b{transform:translateY(-8px)}
+
+/* =========================================
+   TESTIMONIALS
+========================================= */
+#testimonials{padding:140px 5%;background:var(--black)}
+.test-top{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:end;margin-bottom:72px;
+}
+.test-sub{font-size:16px;font-weight:300;line-height:1.9;color:var(--ink3)}
+.test-wrap{overflow:hidden;position:relative}
+.test-track{
+  display:flex;gap:20px;
+  transition:transform .75s cubic-bezier(.77,0,.18,1);
+}
+.tcard{
+  min-width:calc(33.333% - 14px);
+  background:var(--card);
+  border:1px solid var(--wire);
+  border-top:2px solid var(--gold);
+  padding:48px 44px;
+  position:relative;overflow:hidden;
+  transition:background .3s,border-top-color .3s;
+}
+.tcard:hover{background:var(--card2);border-top-color:var(--gold-bright)}
+.tcard::after{
+  content:'\201C';
+  position:absolute;top:24px;right:28px;
+  font-family:'Playfair Display',serif;
+  font-size:110px;font-weight:900;font-style:italic;
+  color:rgba(191,145,80,.06);line-height:1;pointer-events:none;
+}
+.tcard-stars{display:flex;gap:3px;margin-bottom:24px}
+.tstar{
+  width:13px;height:13px;background:var(--gold);
+  clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+}
+.tcard-q{
+  font-family:'Playfair Display',serif;
+  font-size:16px;font-weight:700;font-style:italic;
+  line-height:1.7;color:rgba(242,239,232,.75);
+  margin-bottom:40px;
+}
+.tcard-author{display:flex;align-items:center;gap:14px}
+.tcard-av{
+  width:46px;height:46px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--card3),var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:16px;font-weight:700;
+  color:var(--black);
+}
+.tcard-name{font-size:14px;font-weight:600;color:var(--ink)}
+.tcard-role{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:1px;color:var(--ink3);margin-top:3px}
+.test-controls{display:flex;align-items:center;gap:12px;margin-top:48px}
+.tcbtn{
+  width:52px;height:52px;
+  border:1px solid var(--wire2);background:transparent;
+  color:var(--ink2);font-size:18px;cursor:none;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .25s;
+}
+.tcbtn:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}
+.tdots{display:flex;gap:6px;margin-left:10px}
+.tdot{
+  width:24px;height:2px;background:rgba(255,255,255,.1);
+  border:none;cursor:none;padding:0;
+  transition:background .25s,width .35s cubic-bezier(.77,0,.18,1);
+}
+.tdot.on{background:var(--gold);width:44px}
+
+/* =========================================
+   BIG CTA
+========================================= */
+#cta{
+  position:relative;overflow:hidden;
+  padding:180px 5%;text-align:center;
+}
+.cta-bg-img{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1920&q=70&auto=format&fit=crop') center/cover no-repeat;
+  filter:brightness(.12) grayscale(60%);
+  animation:kbCta 30s ease-in-out infinite alternate;
+}
+@keyframes kbCta{0%{transform:scale(1)}100%{transform:scale(1.05)}}
+.cta-glow{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 70% at 50% 50%,rgba(191,145,80,.14),transparent);
+}
+.cta-texture{
+  position:absolute;inset:0;
+  background:repeating-linear-gradient(
+    90deg,transparent,transparent 80px,
+    rgba(255,255,255,.012) 80px,rgba(255,255,255,.012) 81px
+  );
+}
+.cta-inner{position:relative;z-index:1}
+.cta-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid var(--gold-wire);padding:12px 30px;margin-bottom:48px;
+  font-family:'Space Mono',monospace;
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);
+}
+.cta-pulse{width:8px;height:8px;background:var(--gold);border-radius:50%;animation:ctapulse 1.8s infinite}
+@keyframes ctapulse{0%,100%{box-shadow:0 0 0 0 rgba(191,145,80,.5)}70%{box-shadow:0 0 0 12px rgba(191,145,80,0)}}
+.cta-h{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(58px,8.5vw,114px);
+  font-weight:900;letter-spacing:-3px;line-height:.93;
+  color:var(--ink);margin-bottom:36px;
+}
+.cta-h em{color:var(--gold);font-style:italic}
+.cta-p{
+  font-size:18px;font-weight:300;color:rgba(178,175,168,.5);
+  max-width:460px;margin:0 auto 64px;line-height:1.8;
+}
+.cta-btns{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+
+/* =========================================
+   CONTACT
+========================================= */
+#contact{display:grid;grid-template-columns:1fr 1fr}
+.contact-left{
+  padding:110px 80px;
+  background:var(--deep);
+  border-right:1px solid var(--wire);
+  position:relative;overflow:hidden;
+}
+.contact-left::after{
+  content:'';position:absolute;top:-160px;right:-160px;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(191,145,80,.06),transparent 70%);
+  pointer-events:none;
+}
+.c-desc{font-size:16px;font-weight:300;line-height:1.95;color:var(--ink3);margin:28px 0 68px}
+.c-items{display:flex;flex-direction:column;gap:30px}
+.c-item{display:flex;gap:18px;align-items:flex-start}
+.c-ico{
+  width:50px;height:50px;flex-shrink:0;margin-top:2px;
+  border:1px solid var(--gold-wire);background:var(--gold-dim);
+  display:flex;align-items:center;justify-content:center;
+  transition:background .3s;
+}
+.c-item:hover .c-ico{background:rgba(191,145,80,.2)}
+.c-ico svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.c-lbl{
+  font-family:'Space Mono',monospace;
+  font-size:9.5px;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:6px;
+}
+.c-val{font-size:16px;color:var(--ink);line-height:1.55}
+.c-val a{color:var(--ink);transition:color .2s}
+.c-val a:hover{color:var(--gold)}
+
+.contact-right{padding:110px 80px;background:var(--card)}
+.form-title{
+  font-family:'Playfair Display',serif;
+  font-size:30px;font-weight:900;
+  color:var(--ink);margin-bottom:44px;letter-spacing:-.5px;
+}
+.fg{margin-bottom:20px}
+.fl{
+  display:block;
+  font-family:'Space Mono',monospace;
+  font-size:9.5px;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--ink3);margin-bottom:9px;
+}
+.fi,.fs,.fta{
+  width:100%;
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.07);
+  color:var(--ink);font-family:'Outfit',sans-serif;
+  font-size:15px;font-weight:300;
+  padding:15px 18px;outline:none;
+  transition:border-color .25s,background .25s;
+  appearance:none;
+}
+.fi::placeholder,.fta::placeholder{color:var(--ink4)}
+.fi:focus,.fs:focus,.fta:focus{
+  border-color:rgba(191,145,80,.5);
+  background:rgba(191,145,80,.04);
+}
+.fs{
+  cursor:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23BF9150' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 18px center;
+  padding-right:44px;
+}
+.fs option{background:var(--card)}
+.fta{min-height:110px;resize:vertical}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fsub{
+  width:100%;margin-top:8px;
+  padding:20px;
+  background:linear-gradient(135deg,var(--gold),#8B6118);
+  border:none;cursor:none;
+  color:var(--black);
+  font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  position:relative;overflow:hidden;
+  transition:transform .3s cubic-bezier(.23,1,.32,1),box-shadow .3s;
+}
+.fsub::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--gold-pale),var(--gold));
+  opacity:0;transition:opacity .3s;
+}
+.fsub:hover{transform:translateY(-3px);box-shadow:0 20px 60px rgba(191,145,80,.35)}
+.fsub:hover::before{opacity:1}
+.fsub span{position:relative;z-index:1}
+
+/* =========================================
+   FOOTER
+========================================= */
+footer{
+  background:var(--black);
+  border-top:1px solid var(--wire);
+  padding:88px 5% 44px;
+}
+.ft{
+  display:grid;grid-template-columns:2.4fr 1fr 1fr 1fr;
+  gap:72px;
+  padding-bottom:72px;
+  border-bottom:1px solid var(--wire);
+  margin-bottom:44px;
+}
+.ft-brand-p{
+  font-size:14px;font-weight:300;line-height:1.9;
+  color:var(--ink3);margin-top:18px;max-width:320px;
+}
+.ft-phone{
+  display:inline-block;margin-top:24px;
+  font-family:'Playfair Display',serif;
+  font-size:24px;font-weight:700;font-style:italic;
+  color:var(--gold);transition:color .2s;
+}
+.ft-phone:hover{color:var(--gold-bright)}
+.ft-h{
+  font-family:'Space Mono',monospace;
+  font-size:9.5px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:24px;
+}
+.ft-links{list-style:none;display:flex;flex-direction:column;gap:12px}
+.ft-links a{
+  font-size:14px;font-weight:300;color:var(--ink3);
+  transition:color .2s,padding-left .25s;
+  display:flex;align-items:center;gap:0;
+}
+.ft-links a::before{
+  content:'';width:0;height:1px;background:var(--gold);
+  transition:width .3s,margin-right .3s;display:block;
+}
+.ft-links a:hover{color:var(--ink);padding-left:4px}
+.ft-links a:hover::before{width:16px;margin-right:8px}
+.fb{display:flex;justify-content:space-between;align-items:center}
+.fb-c{font-size:12px;color:var(--ink4)}
+.fb-l{
+  font-family:'Space Mono',monospace;
+  font-size:10px;letter-spacing:.5px;color:var(--ink4);
+  text-align:right;
+}
+
+/* =========================================
+   REVEAL ANIMATIONS
+========================================= */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .85s ease,transform .85s ease}
+.rv.in{opacity:1;transform:none}
+.rv-l{opacity:0;transform:translateX(-36px);transition:opacity .85s ease,transform .85s ease}
+.rv-l.in{opacity:1;transform:none}
+.rv-r{opacity:0;transform:translateX(36px);transition:opacity .85s ease,transform .85s ease}
+.rv-r.in{opacity:1;transform:none}
+.rv-s{opacity:0;transform:scale(.96);transition:opacity .85s ease,transform .85s ease}
+.rv-s.in{opacity:1;transform:none}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+@media(max-width:1100px){
+  #nav{padding:0 24px}
+  .n-links-wrap{display:none}
+  #hero{grid-template-columns:1fr;height:auto;min-height:100svh}
+  .hero-left{padding:100px 24px 60px}
+  .hero-right{display:none}
+  .hero-float{position:static;transform:none;flex-direction:row;flex-wrap:wrap;padding:0 24px 48px;gap:12px;opacity:1;animation:none}
+  .hf-card{min-width:calc(50% - 6px)}
+  #intro{grid-template-columns:1fr;padding:80px 24px;gap:40px}
+  .intro-grid{grid-template-columns:repeat(3,1fr)}
+  #services{padding:80px 24px}
+  .svc-top{flex-direction:column;align-items:flex-start}
+  .svc-sub{text-align:left;max-width:100%}
+  .svc-grid{grid-template-columns:1fr}
+  .svc-row2{grid-template-columns:1fr}
+  .svc-wide{grid-template-columns:1fr}
+  #gallery{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .g-cell:nth-child(1){grid-row:span 1}
+  #why{grid-template-columns:1fr}
+  .why-img-col{min-height:400px}
+  .why-content{padding:60px 32px}
+  #stats{grid-template-columns:repeat(2,1fr)}
+  .stat-c{border-bottom:1px solid rgba(0,0,0,.12)}
+  #projects{padding:80px 24px}
+  .proj-grid{grid-template-columns:1fr 1fr;grid-auto-rows:220px}
+  .pcard:nth-child(1){grid-column:span 2;grid-row:span 1}
+  .pcard:nth-child(2),.pcard:nth-child(3){grid-column:span 1}
+  .pcard:nth-child(4),.pcard:nth-child(5),.pcard:nth-child(6){grid-column:span 1}
+  #brands{padding:60px 24px}
+  #process{padding:80px 24px}
+  .proc-top{grid-template-columns:1fr}
+  .proc-grid{grid-template-columns:1fr 1fr}
+  #about{grid-template-columns:1fr}
+  .about-content{padding:60px 32px}
+  #testimonials{padding:80px 24px}
+  .test-top{grid-template-columns:1fr}
+  .tcard{min-width:calc(100%)}
+  #cta{padding:100px 24px}
+  #contact{grid-template-columns:1fr}
+  .contact-left,.contact-right{padding:60px 32px}
+  footer{padding:64px 24px 36px}
+  .ft{grid-template-columns:1fr 1fr;gap:40px}
+}
+/* ==================================================
+   STEP 2 — SECTION VISIBILITY FIX
+================================================== */
+
+:root{
+  --section-line:rgba(191,145,80,.36);
+  --section-line-soft:rgba(255,255,255,.09);
+}
+
+#intro,
+#services,
+#gallery,
+#why,
+#stats,
+#projects,
+#brands,
+#process,
+#about,
+#testimonials,
+#cta,
+#contact{
+  position:relative;
+  isolation:isolate;
+  scroll-margin-top:88px;
+  border-top:1px solid var(--section-line);
+  border-bottom:1px solid var(--section-line-soft);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.04),
+    inset 0 -1px 0 rgba(255,255,255,.035);
+}
+
+#services,
+#projects,
+#testimonials{
+  background:
+    radial-gradient(circle at 12% 0%, rgba(191,145,80,.075), transparent 34%),
+    linear-gradient(180deg, #080808 0%, #0D0E11 52%, #080808 100%);
+}
+
+#intro,
+#why,
+#about{
+  background:
+    radial-gradient(circle at 88% 10%, rgba(191,145,80,.075), transparent 36%),
+    linear-gradient(180deg, #111318 0%, #0D0E11 58%, #080808 100%);
+}
+
+#process,
+#brands{
+  background:
+    linear-gradient(135deg, rgba(191,145,80,.035), transparent 34%),
+    linear-gradient(180deg, #111318 0%, #0D0E11 100%);
+}
+
+.svc-top,
+.proj-top,
+.proc-top,
+.test-top{
+  position:relative;
+  padding:34px 36px;
+  border:1px solid rgba(255,255,255,.08);
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.045), rgba(255,255,255,.012)),
+    radial-gradient(circle at 0% 0%, rgba(191,145,80,.09), transparent 42%);
+  box-shadow:0 24px 70px rgba(0,0,0,.24);
+}
+
+.svc-top::before,
+.proj-top::before,
+.proc-top::before,
+.test-top::before{
+  content:'';
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  width:3px;
+  background:linear-gradient(to bottom, var(--gold), transparent);
+}
+
+.sec-h{
+  text-shadow:0 18px 50px rgba(0,0,0,.45);
+}
+
+.sec-eyebrow{
+  color:var(--gold-bright);
+}
+
+.svc-card,
+.svc-wide,
+.pcard,
+.pstep,
+.tcard,
+.acert,
+.ig-cell{
+  box-shadow:
+    0 24px 70px rgba(0,0,0,.22),
+    inset 0 1px 0 rgba(255,255,255,.045);
+}
+
+.intro-body,
+.svc-sub,
+.svc-wide-desc,
+.why-pt-p,
+.proc-sub,
+.pstep-p,
+.about-body,
+.test-sub,
+.c-desc{
+  color:#8F8D88;
+}
+
+@media(max-width:900px){
+  .svc-top,
+  .proj-top,
+  .proc-top,
+  .test-top{
+    padding:32px 24px 28px;
+  }
+}
+/* ==================================================
+   STEP 3 — MOBILE, TOUCH & READABILITY FIX
+================================================== */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible{
+  outline:2px solid var(--gold-bright);
+  outline-offset:4px;
+}
+
+.fi,
+.fs,
+.fta{
+  min-height:52px;
+}
+
+.fta{
+  min-height:140px;
+}
+
+.fl{
+  color:#A9A49A;
+}
+
+.fi:focus,
+.fs:focus,
+.fta:focus{
+  box-shadow:0 0 0 3px rgba(191,145,80,.11);
+}
+
+.svc-card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background:linear-gradient(
+    180deg,
+    rgba(8,8,8,.05) 0%,
+    rgba(8,8,8,.25) 40%,
+    rgba(8,8,8,.96) 100%
+  );
+  pointer-events:none;
+}
+
+.svc-card-body{
+  z-index:2;
+}
+
+.pcard-detail{
+  color:rgba(242,239,232,.72);
+}
+
+.tcard-q{
+  color:rgba(242,239,232,.84);
+}
+
+.cta-p{
+  color:rgba(242,239,232,.68);
+}
+
+@media (hover:none), (pointer:coarse){
+  body,
+  a,
+  button,
+  input,
+  select,
+  textarea{
+    cursor:auto!important;
+  }
+
+  #cursor-outer,
+  #cursor-inner{
+    display:none!important;
+  }
+
+  .svc-card{
+    min-height:520px;
+  }
+
+  .svc-card-img{
+    filter:grayscale(20%) brightness(.42);
+  }
+
+  .svc-card-desc{
+    max-height:160px;
+    opacity:1;
+    margin-top:14px;
+  }
+
+  .svc-tags,
+  .svc-link{
+    opacity:1;
+    transform:none;
+  }
+
+  .pcard-detail{
+    opacity:1;
+    transform:none;
+  }
+}
+
+@media(max-width:640px){
+  html{
+    font-size:15px;
+  }
+
+  #nav{
+    height:72px;
+  }
+
+  .nav-logo-text strong{
+    font-size:17px;
+  }
+
+  .nav-logo-text small{
+    font-size:7.5px;
+    letter-spacing:2px;
+  }
+
+  .hero-left{
+    padding:104px 20px 56px;
+  }
+
+  .hero-h1{
+    font-size:clamp(46px,15vw,64px);
+    letter-spacing:-1.5px;
+  }
+
+  .hero-sub{
+    font-size:15.5px;
+    line-height:1.75;
+    margin-bottom:36px;
+  }
+
+  .hero-actions{
+    align-items:stretch;
+  }
+
+  .btn-primary,
+  .btn-ghost{
+    width:100%;
+    justify-content:center;
+    padding:17px 22px;
+  }
+
+  .hero-scroll-hint{
+    display:none;
+  }
+
+  #intro,
+  #services,
+  #projects,
+  #process,
+  #testimonials{
+    padding-left:20px;
+    padding-right:20px;
+  }
+
+  .intro-grid,
+  #stats,
+  .proc-grid,
+  .ft{
+    grid-template-columns:1fr;
+  }
+
+  #gallery{
+    grid-template-columns:1fr;
+  }
+
+  .g-cell{
+    min-height:260px;
+  }
+
+  .proj-grid{
+    grid-template-columns:1fr;
+    grid-auto-rows:260px;
+  }
+
+  .pcard:nth-child(1),
+  .pcard:nth-child(2),
+  .pcard:nth-child(3),
+  .pcard:nth-child(4),
+  .pcard:nth-child(5),
+  .pcard:nth-child(6){
+    grid-column:span 1;
+    grid-row:span 1;
+  }
+
+  .pcard:nth-child(1) .pcard-name{
+    font-size:24px;
+  }
+
+  .why-content,
+  .about-content,
+  .contact-left,
+  .contact-right{
+    padding:64px 22px;
+  }
+
+  .frow{
+    grid-template-columns:1fr;
+    gap:0;
+  }
+
+  .fb{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:12px;
+  }
+
+  .fb-l{
+    text-align:left;
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,
+  *::before,
+  *::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+
+  .rv,
+  .rv-l,
+  .rv-r,
+  .rv-s{
+    opacity:1!important;
+    transform:none!important;
+  }
+}
+/* ==================================================
+   STEP 7 — MOBILE MENU
+================================================== */
+
+.mobile-menu-btn{
+  display:none;
+  width:46px;
+  height:46px;
+  border:1px solid var(--gold-wire);
+  background:rgba(8,8,8,.45);
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:5px;
+  padding:0;
+  cursor:pointer;
+}
+
+.mobile-menu-btn span{
+  width:18px;
+  height:1px;
+  background:var(--gold);
+  display:block;
+  transition:transform .3s ease, opacity .3s ease;
+}
+
+.mobile-menu-btn.active span:nth-child(1){
+  transform:translateY(6px) rotate(45deg);
+}
+
+.mobile-menu-btn.active span:nth-child(2){
+  opacity:0;
+}
+
+.mobile-menu-btn.active span:nth-child(3){
+  transform:translateY(-6px) rotate(-45deg);
+}
+
+.mobile-menu{
+  position:fixed;
+  top:72px;
+  left:20px;
+  right:20px;
+  z-index:499;
+  display:none;
+  flex-direction:column;
+  border:1px solid rgba(191,145,80,.28);
+  background:rgba(8,8,8,.94);
+  backdrop-filter:blur(22px);
+  box-shadow:0 28px 80px rgba(0,0,0,.45);
+}
+
+.mobile-menu.open{
+  display:flex;
+}
+
+.mobile-menu a{
+  padding:18px 20px;
+  border-bottom:1px solid rgba(255,255,255,.07);
+  font-family:'Space Mono',monospace;
+  font-size:10px;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  color:var(--ink2);
+}
+
+.mobile-menu a:last-child{
+  border-bottom:none;
+  background:linear-gradient(135deg,var(--gold),#8B6118);
+  color:var(--black);
+  font-weight:700;
+}
+
+@media(max-width:1100px){
+  .mobile-menu-btn{
+    display:flex;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor-outer"></div>
+<div id="cursor-inner"></div>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="pre-word">
+    <span>GANTECH</span>
+    <span>SECURITY</span>
+  </div>
+  <div class="pre-line-wrap"><div class="pre-line-fill"></div></div>
+  <div class="pre-num" id="pre-num">0%</div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-hex">
+      <svg viewBox="0 0 42 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="hex-bg" d="M21 1L40 12V36L21 47L2 36V12L21 1Z"/>
+        <path class="hex-icon" d="M21 8L14 12V20C14 24.4 16.8 28.6 21 30C25.2 28.6 28 24.4 28 20V12L21 8Z"/>
+      </svg>
+    </div>
+    <div class="nav-logo-text">
+      <strong>Gantech</strong>
+      <small>Security Systems</small>
+    </div>
+  </a>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <ul class="nav-links n-links-wrap">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact" class="nav-cta">Free Quote <span class="cta-arr">→</span></a></li>
+  </ul>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services">Services</a>
+  <a href="#projects">Projects</a>
+  <a href="#about">About</a>
+  <a href="#process">Process</a>
+  <a href="#contact">Free Quote</a>
+</div>
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-overline">Brendale QLD &bull; Est. 2011 &bull; ASIAL Registered</div>
+    <h1 class="hero-h1">
+      <span class="line"><span class="line-inner">Protecting</span></span>
+      <span class="line"><span class="line-inner">What Matters</span></span>
+      <span class="line"><span class="line-inner">Most</span></span>
+    </h1>
+    <p class="hero-sub">Professional electronic security installation and service — CCTV, Access Control, Alarm Systems and Intercoms for homes, offices and commercial buildings across Australia.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary"><span>Get a Free Quote</span><span class="arr">→</span></a>
+      <a href="#services" class="btn-ghost">Our Services <span class="arr">→</span></a>
+    </div>
+    <div class="hero-scroll-hint">
+      <div class="scroll-line"></div>
+      Scroll to explore
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <img class="hero-main-img" src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=1400&q=90&auto=format&fit=crop&crop=center" alt="Professional security monitoring operations">
+    <div class="hero-right-grad"></div>
+    <div class="hero-float">
+      <div class="hf-card">
+        <div class="hf-n">9<span style="font-size:28px;color:rgba(191,145,80,.4)">+</span></div>
+        <div class="hf-l">Years Operating</div>
+      </div>
+      <div class="hf-card">
+        <div class="hf-n">3260</div>
+        <div class="hf-l">Projects Completed</div>
+      </div>
+      <div class="hf-card">
+        <div class="hf-n">1455</div>
+        <div class="hf-l">Cameras Installed</div>
+      </div>
+      <div class="hf-card">
+        <div class="hf-n">212</div>
+        <div class="hf-l">Buildings Secured</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <div class="marquee-item"><span class="marquee-dot"></span>CCTV &amp; IP Cameras</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Access Control</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Alarm &amp; Intrusion Systems</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Intercom Systems</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Remote Managed Services</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>ASIAL Registered Member</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>ICT Accredited Dealer</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Australia-Wide</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>CCTV &amp; IP Cameras</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Access Control</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Alarm &amp; Intrusion Systems</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Intercom Systems</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Remote Managed Services</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>ASIAL Registered Member</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>ICT Accredited Dealer</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Australia-Wide</div>
+  </div>
+</div>
+
+<!-- ═══ INTRO ═══ -->
+<section id="intro">
+  <div class="rv-l">
+    <div class="intro-label">We Install<br>&amp; <em>Protect</em></div>
+  </div>
+  <div class="rv">
+    <p class="intro-pull">"Protecting what matters to you — security solutions built around your life, your business, your peace of mind."</p>
+    <p class="intro-body">At Gantech Security, we install and service Access Control Systems, CCTV &amp; IP Camera Systems, Alarm Panels and Intercom Systems for residential, commercial, industrial and government clients across Queensland and Australia-wide. Established in 2011 and ASIAL Registered — quality you can trust.</p>
+    <div class="intro-grid">
+      <div class="ig-cell rv-s" style="transition-delay:.1s">
+        <div class="ig-n">100%</div>
+        <div class="ig-l">Australian Owned</div>
+      </div>
+      <div class="ig-cell rv-s" style="transition-delay:.2s">
+        <div class="ig-n">24/7</div>
+        <div class="ig-l">Monitoring Options</div>
+      </div>
+      <div class="ig-cell rv-s" style="transition-delay:.3s">
+        <div class="ig-n">5★</div>
+        <div class="ig-l">Client Rated</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services">
+  <div class="svc-top">
+    <div>
+      <div class="sec-eyebrow">What We Do</div>
+      <h2 class="sec-h">Our Security<br><em>Services</em></h2>
+    </div>
+    <p class="svc-sub rv">End-to-end security solutions — from consultation and design through to installation and ongoing managed services for every type of property.</p>
+  </div>
+
+  <div class="svc-grid">
+    <div class="svc-card rv-s" style="transition-delay:.08s">
+      <img class="svc-card-img" src="https://images.unsplash.com/photo-1774188222978-c784acd4dd99?q=80&w=435&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="CCTV security cameras on modern building">
+      <div class="svc-card-overlay"></div>
+      <div class="svc-card-body">
+        <div class="svc-card-num">Service 01</div>
+        <div class="svc-card-title">CCTV &amp; IP Cameras</div>
+        <div class="svc-card-desc">High-definition networked camera systems for indoor, outdoor and PTZ applications. Remote viewing and cloud storage options available.</div>
+        <div class="svc-tags"><span class="svc-tag">Hikvision</span><span class="svc-tag">Dahua</span><span class="svc-tag">IP Systems</span><span class="svc-tag">Remote View</span></div>
+        <a class="svc-link" href="#contact">Enquire Now →</a>
+      </div>
+    </div>
+    <div class="svc-card rv-s" style="transition-delay:.16s">
+      <img class="svc-card-img" src="https://images.unsplash.com/photo-1587440871875-191322ee64b0?w=900&q=88&auto=format&fit=crop&crop=center" alt="Access control panel and card reader">
+      <div class="svc-card-overlay"></div>
+      <div class="svc-card-body">
+        <div class="svc-card-num">Service 02</div>
+        <div class="svc-card-title">Access Control</div>
+        <div class="svc-card-desc">Control who, where and when. From a single entry door to large commercial applications — card, PIN, biometric and mobile access.</div>
+        <div class="svc-tags"><span class="svc-tag">Protégé GX</span><span class="svc-tag">Inner Range</span><span class="svc-tag">SiPass</span></div>
+        <a class="svc-link" href="#contact">Enquire Now →</a>
+      </div>
+    </div>
+    <div class="svc-card rv-s" style="transition-delay:.24s">
+      <img class="svc-card-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=88&auto=format&fit=crop&crop=center" alt="Modern alarm security system">
+      <div class="svc-card-overlay"></div>
+      <div class="svc-card-body">
+        <div class="svc-card-num">Service 03</div>
+        <div class="svc-card-title">Alarm Systems</div>
+        <div class="svc-card-desc">Customised intrusion detection with 24/7 back-to-base monitoring or self-monitored options. Motion, duress, smoke and power monitoring.</div>
+        <div class="svc-tags"><span class="svc-tag">Bosch</span><span class="svc-tag">Paradox</span><span class="svc-tag">Monitored</span></div>
+        <a class="svc-link" href="#contact">Enquire Now →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="svc-row2">
+    <div class="svc-wide rv">
+      <img class="svc-wide-img" src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=85&auto=format&fit=crop&crop=center" alt="Modern office intercom system">
+      <div class="svc-wide-body">
+        <div class="sec-eyebrow" style="margin-bottom:14px">Service 04</div>
+        <div class="svc-wide-title">Intercom Systems</div>
+        <p class="svc-wide-desc">Voice or video intercoms for homes, apartments and commercial buildings. Standalone or mobile app-connected for remote access management wherever you are.</p>
+        <div class="svc-feat-list">
+          <div class="svc-feat"><div class="svc-feat-txt">Video &amp; voice door stations — Aiphone specialist</div></div>
+          <div class="svc-feat"><div class="svc-feat-txt">Multi-tenant &amp; apartment building systems</div></div>
+          <div class="svc-feat"><div class="svc-feat-txt">Mobile app access &amp; remote unlock capability</div></div>
+        </div>
+        <a class="svc-link" href="#contact" style="opacity:1;transform:none">Enquire Now →</a>
+      </div>
+    </div>
+    <div class="svc-wide rv" style="transition-delay:.12s">
+      <img class="svc-wide-img" src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=900&q=85&auto=format&fit=crop&crop=center" alt="Remote security monitoring">
+      <div class="svc-wide-body">
+        <div class="sec-eyebrow" style="margin-bottom:14px">Service 05</div>
+        <div class="svc-wide-title">Remote Managed Services</div>
+        <p class="svc-wide-desc">Cost-effective managed security eliminating the need for local administration. Gantech monitors and manages your systems remotely — keeping you protected.</p>
+        <div class="svc-feat-list">
+          <div class="svc-feat"><div class="svc-feat-txt">Remote card management &amp; programming</div></div>
+          <div class="svc-feat"><div class="svc-feat-txt">Daily / weekly / monthly alarm reporting</div></div>
+          <div class="svc-feat"><div class="svc-feat-txt">System backups &amp; 24/7 failure monitoring</div></div>
+        </div>
+        <a class="svc-link" href="#contact" style="opacity:1;transform:none">Enquire Now →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GALLERY MOSAIC ═══ -->
+<div id="gallery">
+  <div class="g-cell">
+    <img src="https://images.unsplash.com/photo-1547427880-7adfe0354bee?w=1000&q=85&auto=format&fit=crop&crop=center" alt="CCTV monitoring operations room">
+    <div class="g-cell-cap">Operations Centre</div>
+  </div>
+  <div class="g-cell">
+    <img src="https://images.unsplash.com/photo-1551636898-47668aa61de2?w=700&q=85&auto=format&fit=crop&crop=center" alt="Security camera close up">
+    <div class="g-cell-cap">IP Camera Systems</div>
+  </div>
+  <div class="g-cell">
+    <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=700&q=85&auto=format&fit=crop&crop=center" alt="Access control keycard reader">
+    <div class="g-cell-cap">Access Control</div>
+  </div>
+  <div class="g-cell">
+    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=700&q=85&auto=format&fit=crop&crop=center" alt="Commercial building secured">
+    <div class="g-cell-cap">Commercial Security</div>
+  </div>
+  <div class="g-cell">
+    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=700&q=85&auto=format&fit=crop&crop=center" alt="Large building security installation">
+    <div class="g-cell-cap">Large-Scale Installations</div>
+  </div>
+</div>
+
+<!-- ═══ WHY US ═══ -->
+<section id="why">
+  <div class="why-img-col">
+    <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=1200&q=88&auto=format&fit=crop&crop=center" alt="Gantech security technician at work">
+    <div class="why-img-overlay"></div>
+    <div class="why-gold-tag rv">
+      <div class="why-years-n">9+</div>
+      <div class="why-years-l">Years of Industry Expertise</div>
+    </div>
+  </div>
+  <div class="why-content">
+    <div class="sec-eyebrow rv">Why Choose Gantech</div>
+    <h2 class="sec-h rv" style="transition-delay:.1s">Trusted.<br><em>Certified.</em><br>Reliable.</h2>
+    <div class="why-pts">
+      <div class="why-pt rv" style="transition-delay:.15s">
+        <div class="why-pt-ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div><div class="why-pt-h">Manufacturer Certified</div><p class="why-pt-p">ICT Accredited Dealer for Protégé GX &amp; WX. Certified for Inner Range Integrity, Concept and Inception. Alarmcorp Partner for SiPass Integrated — we hold the credentials that matter.</p></div>
+      </div>
+      <div class="why-pt rv" style="transition-delay:.25s">
+        <div class="why-pt-ico"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div><div class="why-pt-h">End-to-End Service</div><p class="why-pt-p">We consult, design, install and maintain. The same qualified team handles your project from first meeting through to long-term support — no sub-contracting, no handoffs.</p></div>
+      </div>
+      <div class="why-pt rv" style="transition-delay:.35s">
+        <div class="why-pt-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+        <div><div class="why-pt-h">Australia-Wide Coverage</div><p class="why-pt-p">Based in Brendale QLD, we service residential, commercial, industrial and government clients across Queensland and throughout Australia.</p></div>
+      </div>
+      <div class="why-pt rv" style="transition-delay:.45s">
+        <div class="why-pt-ico"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+        <div><div class="why-pt-h">Honest &amp; Affordable</div><p class="why-pt-p">Quality security at a fair price. Clear, transparent quotes with no hidden fees. Solutions designed specifically around your requirements and your budget.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STATS ═══ -->
+<div id="stats">
+  <div class="stat-c rv-s">
+    <div class="stat-c-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+    <div class="stat-n" data-target="9">0<span class="stat-suf">+</span></div>
+    <div class="stat-l">Years Operating</div>
+  </div>
+  <div class="stat-c rv-s" style="transition-delay:.1s">
+    <div class="stat-c-ico"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+    <div class="stat-n" data-target="3260">0</div>
+    <div class="stat-l">Projects Completed</div>
+  </div>
+  <div class="stat-c rv-s" style="transition-delay:.2s">
+    <div class="stat-c-ico"><svg viewBox="0 0 24 24"><path d="M15 10l4.553-2.069A1 1 0 0121 8.868v6.264a1 1 0 01-1.447.901L15 14M3 8a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg></div>
+    <div class="stat-n" data-target="1455">0</div>
+    <div class="stat-l">Cameras Installed</div>
+  </div>
+  <div class="stat-c rv-s" style="transition-delay:.3s">
+    <div class="stat-c-ico"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+    <div class="stat-n" data-target="212">0</div>
+    <div class="stat-l">Buildings Secured</div>
+  </div>
+</div>
+
+<!-- ═══ PROJECTS ═══ -->
+<section id="projects">
+  <div class="proj-top">
+    <div>
+      <div class="sec-eyebrow rv">Portfolio</div>
+      <h2 class="sec-h rv" style="transition-delay:.1s">Recent <em>Projects</em></h2>
+    </div>
+    <a href="#contact" class="btn-ghost rv" style="transition-delay:.15s">View All Work →</a>
+  </div>
+  <div class="proj-grid">
+    <div class="pcard rv-l">
+      <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&q=88&auto=format&fit=crop&crop=center" alt="Corporate office complex">
+      <div class="pcard-info">
+        <div class="pcard-cat">Commercial · Access Control + CCTV + Alarm</div>
+        <div class="pcard-name">Corporate Office Complex<br>Brisbane CBD</div>
+        <div class="pcard-detail">48-door access control, 64 IP cameras, monitored alarm integration</div>
+      </div>
+    </div>
+    <div class="pcard rv">
+      <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=88&auto=format&fit=crop&crop=center" alt="Residential luxury estate">
+      <div class="pcard-info">
+        <div class="pcard-cat">Residential · CCTV + Intercom</div>
+        <div class="pcard-name">Luxury Estate — Brendale</div>
+        <div class="pcard-detail">16-camera IP system + Aiphone video intercom</div>
+      </div>
+    </div>
+    <div class="pcard rv" style="transition-delay:.1s">
+      <img src="https://images.unsplash.com/photo-1565008576549-57569a49a68b?w=800&q=88&auto=format&fit=crop&crop=center" alt="Industrial manufacturing facility">
+      <div class="pcard-info">
+        <div class="pcard-cat">Industrial · Alarm + Perimeter</div>
+        <div class="pcard-name">Manufacturing Facility</div>
+        <div class="pcard-detail">Perimeter detection + 24/7 monitored alarm</div>
+      </div>
+    </div>
+    <div class="pcard rv" style="transition-delay:.08s">
+      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=88&auto=format&fit=crop&crop=center" alt="Government council offices">
+      <div class="pcard-info">
+        <div class="pcard-cat">Government · Integrated Security</div>
+        <div class="pcard-name">Council Administration</div>
+        <div class="pcard-detail">Integrated access, CCTV &amp; alarm management</div>
+      </div>
+    </div>
+    <div class="pcard rv" style="transition-delay:.16s">
+      <img src="https://images.unsplash.com/photo-1559329007-3b91abf7cba1?w=800&q=88&auto=format&fit=crop&crop=center" alt="Shopping centre retail security">
+      <div class="pcard-info">
+        <div class="pcard-cat">Retail · Full Security Package</div>
+        <div class="pcard-name">Shopping Precinct</div>
+        <div class="pcard-detail">Alarm, CCTV, access control &amp; remote managed</div>
+      </div>
+    </div>
+    <div class="pcard rv" style="transition-delay:.24s">
+      <img src="https://images.unsplash.com/photo-1497366412874-3415097a27e7?w=800&q=88&auto=format&fit=crop&crop=center" alt="Multi-tenant apartment building">
+      <div class="pcard-info">
+        <div class="pcard-cat">Multi-Tenant · Intercom + Access</div>
+        <div class="pcard-name">Apartment Complex</div>
+        <div class="pcard-detail">Whole-building intercom &amp; card access system</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BRANDS ═══ -->
+<div id="brands">
+  <div class="brands-hd">
+    <div class="sec-eyebrow" style="margin:0">Our Product Partners</div>
+    <div class="brands-sep"></div>
+    <div class="brands-label">Authorised &amp; Certified Installer</div>
+  </div>
+  <div class="brands-ticker-wrap">
+    <div class="brands-ticker">
+      <div class="brand-item">Hikvision</div>
+      <div class="brand-item">Dahua</div>
+      <div class="brand-item">Aiphone</div>
+      <div class="brand-item">Bosch Security</div>
+      <div class="brand-item">Paradox</div>
+      <div class="brand-item">Inner Range</div>
+      <div class="brand-item">Protégé GX</div>
+      <div class="brand-item">Protégé WX</div>
+      <div class="brand-item">SiPass Integrated</div>
+      <div class="brand-item">Alarmcorp</div>
+      <div class="brand-item">Hikvision</div>
+      <div class="brand-item">Dahua</div>
+      <div class="brand-item">Aiphone</div>
+      <div class="brand-item">Bosch Security</div>
+      <div class="brand-item">Paradox</div>
+      <div class="brand-item">Inner Range</div>
+      <div class="brand-item">Protégé GX</div>
+      <div class="brand-item">Protégé WX</div>
+      <div class="brand-item">SiPass Integrated</div>
+      <div class="brand-item">Alarmcorp</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PROCESS ═══ -->
+<section id="process">
+  <div class="proc-top">
+    <div>
+      <div class="sec-eyebrow rv">How It Works</div>
+      <h2 class="sec-h rv" style="transition-delay:.1s">Our <em>Process</em></h2>
+    </div>
+    <p class="proc-sub rv" style="transition-delay:.2s">Getting security right from the very start. Here's exactly what it looks like to work with Gantech — from first contact through to long-term partnership and ongoing support.</p>
+  </div>
+  <div class="proc-grid">
+    <div class="pstep rv-s" style="transition-delay:.08s">
+      <div class="pstep-bg">01</div>
+      <div class="pstep-ico"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+      <div class="pstep-n">Step 01</div>
+      <div class="pstep-h">Consultation</div>
+      <p class="pstep-p">We discuss your security goals, walk the site and provide honest, expert advice. No pressure — just clarity on what you actually need.</p>
+    </div>
+    <div class="pstep rv-s" style="transition-delay:.16s">
+      <div class="pstep-bg">02</div>
+      <div class="pstep-ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+      <div class="pstep-n">Step 02</div>
+      <div class="pstep-h">Design &amp; Quote</div>
+      <p class="pstep-p">A fully customised system is designed and a transparent, detailed quote delivered. No hidden costs — clear, honest pricing from day one.</p>
+    </div>
+    <div class="pstep rv-s" style="transition-delay:.24s">
+      <div class="pstep-bg">03</div>
+      <div class="pstep-ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div>
+      <div class="pstep-n">Step 03</div>
+      <div class="pstep-h">Installation</div>
+      <p class="pstep-p">Certified technicians install to manufacturer standards with minimal disruption. Every device and connection completed to the highest possible quality.</p>
+    </div>
+    <div class="pstep rv-s" style="transition-delay:.32s">
+      <div class="pstep-bg">04</div>
+      <div class="pstep-ico"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <div class="pstep-n">Step 04</div>
+      <div class="pstep-h">Handover &amp; Support</div>
+      <p class="pstep-p">Full system walkthrough, user training and complete confidence before we leave. Ongoing support and remote managed services available long-term.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="about-content">
+    <div class="sec-eyebrow rv">About Gantech</div>
+    <h2 class="sec-h rv" style="transition-delay:.1s">Australian Owned.<br><em>Expert Operated.</em></h2>
+    <p class="about-body rv" style="transition-delay:.2s">Gantech Security is an Australian owned and operated business providing quality security solutions at an affordable price. Established in 2011, we specialise in Electronic Security, Access Control and CCTV for Government, Commercial, Industrial and Residential markets across Australia.<br><br>Our vast industry experience and specialised knowledge allow us to work with a wide range of security products, delivering tailored solutions to any scale or complexity.</p>
+    <div class="about-certs">
+      <div class="acert rv" style="transition-delay:.25s">
+        <div class="acert-i"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div><div class="acert-t">ASIAL Registered Member</div><div class="acert-s">Membership No. 47090</div></div>
+      </div>
+      <div class="acert rv" style="transition-delay:.3s">
+        <div class="acert-i"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+        <div><div class="acert-t">QLD Security Providers Licence</div><div class="acert-s">No. 94586030S · VIC Reg. 3457220</div></div>
+      </div>
+      <div class="acert rv" style="transition-delay:.35s">
+        <div class="acert-i"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+        <div><div class="acert-t">ICT Accredited — Protégé GX &amp; WX</div><div class="acert-s">Certified Inner Range Integrity, Concept &amp; Inception</div></div>
+      </div>
+      <div class="acert rv" style="transition-delay:.4s">
+        <div class="acert-i"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+        <div><div class="acert-t">Alarmcorp Partner — SiPass Integrated</div><div class="acert-s">Authorised installation and service partner</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="about-right rv-r">
+    <img class="about-img-main" src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=1200&q=88&auto=format&fit=crop&crop=center" alt="Security system installation professional">
+    <div class="about-img-overlay"></div>
+    <img class="about-img-b" src="https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?w=600&q=88&auto=format&fit=crop&crop=center" alt="CCTV camera installation">
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section id="testimonials">
+  <div class="test-top">
+    <div>
+      <div class="sec-eyebrow rv">Client Reviews</div>
+      <h2 class="sec-h rv" style="transition-delay:.1s">What Our<br><em>Clients Say</em></h2>
+    </div>
+    <p class="test-sub rv" style="transition-delay:.2s">Trusted by hundreds of clients across Queensland and Australia. Here's what they say about working with the Gantech Security team.</p>
+  </div>
+  <div class="test-wrap">
+    <div class="test-track" id="tt">
+      <div class="tcard"><div class="tcard-stars"><span class="tstar"></span><span class="tstar"></span><span class="tstar"></span><span class="tstar"></span><span class="tstar"></span></div><p class="tcard-q">"Gantech installed a full CCTV and access control system across our office complex. Professional, on-time and exceptional quality. Our permanent security partner."</p><div class="tcard-author"><div class="tcard-av">JM</div><div><div class="tcard-name">James Mitchell</div><div class="tcard-role">Facilities Manager, Brisbane CBD</div></div></div></div>
+      <div class="tcard"><div class="tcard-stars"><span class="tstar"></span><span class="tstar"></span><span class="tstar"></span><span class="tstar"></span><span class="tstar"></span></div><p class="tcard-q">"Had Gantech upgrade our alarm and install video intercoms. Honest pricing, clear communication throughout. Our building feels completely transformed security-wise."</p><div class="tcard-author"><div class="tcard-av">SL</div><div><div class="tcard-name">Sandra Lee</div><div class="tcard-role">Body Corporate Manager, QLD</div></div></div></div>
+      <div class="tcard"><div class="tcard-stars"><span class="tstar"></span><span class="tstar"></span><span class="tstar"></span><span class="tstar"></span><span class="tstar"></span></div><p class="tcard-q">"From consultation to handover, exceptional. The remote managed service means I never worry about access control — Gantech handles everything perfectly."</p><div class="tcard-author"><div class="tcard-av">DK</div><div><div class="tcard-name">David Kowalski</div><div class="tcard-role">Operations Director, Caboolture</div></div></div></div>
+      <div class="tcard"><div class="tcard-stars"><span class="tstar"></span><span class="tstar"></span><span class="tstar"></span><span class="tstar"></span><span class="tstar"></span></div><p class="tcard-q">"Gantech designed and installed our entire warehouse security. Competitive, certified, and excellent after-sales support. We recommend them without hesitation."</p><div class="tcard-author"><div class="tcard-av">TR</div><div><div class="tcard-name">Tom Richards</div><div class="tcard-role">Warehouse Manager, North Lakes</div></div></div></div>
+      <div class="tcard"><div class="tcard-stars"><span class="tstar"></span><span class="tstar"></span><span class="tstar"></span><span class="tstar"></span><span class="tstar"></span></div><p class="tcard-q">"Professional home camera and alarm installation. Smooth process, excellent explanation, and the camera quality is outstanding. Couldn't be happier."</p><div class="tcard-author"><div class="tcard-av">AP</div><div><div class="tcard-name">Angela Park</div><div class="tcard-role">Homeowner, Brendale QLD</div></div></div></div>
+    </div>
+  </div>
+  <div class="test-controls">
+<button class="tcbtn" id="tprev" type="button" aria-label="Previous testimonial">←</button>
+<button class="tcbtn" id="tnext" type="button" aria-label="Next testimonial">→</button>
+    <div class="tdots">
+  <button class="tdot on" data-i="0" type="button" aria-label="Show testimonial 1"></button>
+  <button class="tdot" data-i="1" type="button" aria-label="Show testimonial 2"></button>
+  <button class="tdot" data-i="2" type="button" aria-label="Show testimonial 3"></button>
+  <button class="tdot" data-i="3" type="button" aria-label="Show testimonial 4"></button>
+  <button class="tdot" data-i="4" type="button" aria-label="Show testimonial 5"></button>
+</div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section id="cta">
+  <div class="cta-bg-img"></div>
+  <div class="cta-glow"></div>
+  <div class="cta-texture"></div>
+  <div class="cta-inner rv">
+    <div class="cta-badge"><span class="cta-pulse"></span>Available Australia-Wide · Free Consultation</div>
+    <h2 class="cta-h">Secure Your<br><em>World Today</em></h2>
+    <p class="cta-p">Contact our team for a free, no-obligation consultation. We'll design the right security solution for your property and budget.</p>
+    <div class="cta-btns">
+      <a href="#contact" class="btn-primary"><span>Get a Free Quote</span> <span class="arr">→</span></a>
+      <a href="tel:1300720249" class="btn-ghost">Call 1300 720 249 <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="contact-left">
+    <div class="sec-eyebrow rv">Get In Touch</div>
+    <h2 class="sec-h rv" style="transition-delay:.1s">Let's Talk<br><em>Security</em></h2>
+    <p class="c-desc rv" style="transition-delay:.2s">Ready to secure your property or have a question? Reach out and our team will respond promptly with expert advice — no pressure, just honest guidance.</p>
+    <div class="c-items">
+      <div class="c-item rv" style="transition-delay:.25s">
+        <div class="c-ico"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.95 11 19.79 19.79 0 01.88 2.18 2 2 0 012.86.01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg></div>
+        <div><div class="c-lbl">Phone</div><div class="c-val"><a href="tel:1300720249">1300 720 249</a></div></div>
+      </div>
+      <div class="c-item rv" style="transition-delay:.3s">
+        <div class="c-ico"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div><div class="c-lbl">Email</div><div class="c-val"><a href="mailto:admin@gantech.net.au">admin@gantech.net.au</a></div></div>
+      </div>
+      <div class="c-item rv" style="transition-delay:.35s">
+        <div class="c-ico"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><div class="c-lbl">Address</div><div class="c-val">U3/262 Leitchs Rd<br>Brendale QLD 4500</div></div>
+      </div>
+      <div class="c-item rv" style="transition-delay:.4s">
+        <div class="c-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div><div class="c-lbl">Business Hours</div><div class="c-val">Monday – Friday: 8:00am – 5:00pm</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-right">
+    <div class="form-title rv">Request a Free Quote</div>
+    <form onsubmit="return false">
+      <div class="frow">
+        <div class="fg rv" style="transition-delay:.08s"><label class="fl">First Name</label><input class="fi" type="text" placeholder="John"></div>
+        <div class="fg rv" style="transition-delay:.12s"><label class="fl">Last Name</label><input class="fi" type="text" placeholder="Smith"></div>
+      </div>
+      <div class="fg rv" style="transition-delay:.16s"><label class="fl">Email Address</label><input class="fi" type="email" placeholder="john@example.com.au"></div>
+      <div class="fg rv" style="transition-delay:.2s"><label class="fl">Phone Number</label><input class="fi" type="tel" placeholder="04XX XXX XXX"></div>
+      <div class="fg rv" style="transition-delay:.24s">
+        <label class="fl">Service Required</label>
+        <select class="fs"><option value="">Select a service...</option><option>CCTV &amp; IP Cameras</option><option>Access Control</option><option>Alarm / Intrusion System</option><option>Intercom System</option><option>Remote Managed Services</option><option>Multiple / Not Sure</option></select>
+      </div>
+      <div class="fg rv" style="transition-delay:.28s">
+        <label class="fl">Property Type</label>
+        <select class="fs"><option value="">Select type...</option><option>Residential Home</option><option>Commercial Office</option><option>Industrial / Warehouse</option><option>Government / Council</option><option>Retail</option><option>Multi-Tenant Building</option></select>
+      </div>
+      <div class="fg rv" style="transition-delay:.32s"><label class="fl">Message</label><textarea class="fta" placeholder="Tell us about your security requirements..."></textarea></div>
+      <button class="fsub rv" style="transition-delay:.36s" type="submit"><span>Send Enquiry →</span></button>
+    </form>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="ft">
+    <div>
+      <a class="nav-logo" href="#" style="display:inline-flex">
+        <div class="nav-logo-hex">
+          <svg viewBox="0 0 42 48" fill="none"><path class="hex-bg" d="M21 1L40 12V36L21 47L2 36V12L21 1Z"/><path class="hex-icon" d="M21 8L14 12V20C14 24.4 16.8 28.6 21 30C25.2 28.6 28 24.4 28 20V12L21 8Z"/></svg>
+        </div>
+        <div class="nav-logo-text"><strong>Gantech</strong><small>Security Systems</small></div>
+      </a>
+      <p class="ft-brand-p">Protecting what matters to you — professional electronic security installation and service across Queensland and Australia-wide since 2011.</p>
+      <a class="ft-phone" href="tel:1300720249">1300 720 249</a>
+    </div>
+    <div>
+      <div class="ft-h">Services</div>
+      <ul class="ft-links">
+        <li><a href="#services">CCTV &amp; IP Cameras</a></li>
+        <li><a href="#services">Access Control</a></li>
+        <li><a href="#services">Alarm Systems</a></li>
+        <li><a href="#services">Intercom Systems</a></li>
+        <li><a href="#services">Remote Managed</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-h">Company</div>
+      <ul class="ft-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#process">Our Process</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-h">Products</div>
+      <ul class="ft-links">
+<li><a href="#services">Hikvision</a></li>
+<li><a href="#services">Dahua</a></li>
+<li><a href="#services">Aiphone</a></li>
+<li><a href="#services">Inner Range</a></li>
+<li><a href="#services">Bosch / Paradox</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fb">
+    <div class="fb-c">© 2025 Gantech Integrated Solutions Pty Ltd. All rights reserved.</div>
+    <div class="fb-l">QLD Licence 94586030S · VIC Reg. 3457220 · ASIAL #47090</div>
+  </div>
+</footer>
+
+<script>
+/* ── CURSOR ── */
+const cOuter = document.getElementById('cursor-outer');
+const cInner = document.getElementById('cursor-inner');
+let mx=0,my=0,ox=0,oy=0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cInner.style.left = mx+'px'; cInner.style.top = my+'px';
+});
+(function animCursor(){
+  ox += (mx - ox) * .1; oy += (my - oy) * .1;
+  cOuter.style.left = ox+'px'; cOuter.style.top = oy+'px';
+  requestAnimationFrame(animCursor);
+})();
+document.querySelectorAll('a,button,.svc-card,.pcard,.why-pt,.stat-c,.ig-cell,.acert,.brand-item,.g-cell').forEach(el => {
+  el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+  el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+});
+
+/* ── PRELOADER ── */
+const loader = document.getElementById('preloader');
+const preNum = document.getElementById('pre-num');
+let pct = 0;
+const interval = setInterval(() => {
+  pct += Math.random() * 18;
+  if(pct >= 100){ pct = 100; clearInterval(interval); setTimeout(() => loader.classList.add('done'), 400); }
+  preNum.textContent = Math.round(pct) + '%';
+}, 100);
+/* Safety fallback: never allow preloader to stay forever */
+setTimeout(() => {
+  if (loader) {
+    loader.classList.add('done');
+  }
+}, 3500);
+
+/* ── NAV ── */
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* ── REVEAL ON SCROLL — SAFER VERSION ── */
+const revealItems = document.querySelectorAll('.rv,.rv-l,.rv-r,.rv-s');
+
+if ('IntersectionObserver' in window) {
+  const rvObs = new IntersectionObserver((entries) => {
+    entries.forEach((entry, index) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('in');
+        }, index * 50);
+
+        rvObs.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.08,
+    rootMargin: '0px 0px -40px 0px'
+  });
+
+  revealItems.forEach((el) => rvObs.observe(el));
+} else {
+  revealItems.forEach((el) => el.classList.add('in'));
+}
+
+setTimeout(() => {
+  revealItems.forEach((el) => el.classList.add('in'));
+}, 2500);
+
+/* ── COUNTER ── */
+function easeOut(t){ return 1 - Math.pow(1-t, 3); }
+function animCounter(el, target){
+  const hasSuf = el.querySelector('.stat-suf');
+  const sufHTML = hasSuf ? hasSuf.outerHTML : '';
+  if(hasSuf) hasSuf.remove();
+  const dur = 2200, start = performance.now();
+  const tick = now => {
+    const prog = Math.min((now - start) / dur, 1);
+    el.textContent = Math.round(easeOut(prog) * target).toLocaleString();
+    if(hasSuf && prog >= 1) el.innerHTML = el.textContent + sufHTML;
+    if(prog < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+const statsObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.stat-n[data-target]').forEach(el => {
+        animCounter(el, +el.dataset.target);
+      });
+      statsObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.4 });
+const statsEl = document.getElementById('stats');
+if(statsEl) statsObs.observe(statsEl);
+
+/* ── TESTIMONIAL SLIDER ── */
+let tc = 0; const tot = 5;
+const tt = document.getElementById('tt');
+const tdots = document.querySelectorAll('.tdot');
+function tGo(i){
+  tc = ((i % tot) + tot) % tot;
+  const perView = window.innerWidth > 1100 ? 3 : 1;
+  const gap = 20;
+  const containerW = tt.parentElement.offsetWidth;
+  const cardW = (containerW - (perView - 1) * gap) / perView;
+  const maxOffset = tot - perView;
+  const offset = Math.min(tc, maxOffset);
+  tt.style.transform = `translateX(-${offset * (cardW + gap)}px)`;
+  tdots.forEach((d,idx) => d.classList.toggle('on', idx === tc));
+}
+document.getElementById('tprev').addEventListener('click', () => tGo(tc - 1));
+document.getElementById('tnext').addEventListener('click', () => tGo(tc + 1));
+tdots.forEach(d => d.addEventListener('click', () => tGo(+d.dataset.i)));
+setInterval(() => tGo(tc + 1), 5500);
+window.addEventListener('resize', () => tGo(tc));
+/* ── MOBILE MENU ── */
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+
+if (mobileMenuBtn && mobileMenu) {
+  mobileMenuBtn.addEventListener('click', () => {
+    mobileMenuBtn.classList.toggle('active');
+    mobileMenu.classList.toggle('open');
+
+    const isOpen = mobileMenu.classList.contains('open');
+    mobileMenuBtn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+  });
+
+  mobileMenu.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      mobileMenuBtn.classList.remove('active');
+      mobileMenu.classList.remove('open');
+      mobileMenuBtn.setAttribute('aria-label', 'Open menu');
+    });
+  });
+}
+</script>
+</body>
+</html>
